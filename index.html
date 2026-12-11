@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f4d2e">
+<link rel="icon" href="data:,">
+<title>મારી ખેતી</title>
+<style>
+:root{--g:#1f4d2e;--l:#e8f0e0;--t:#1c2a20;--m:#5d6b60;--r:#b3402a;--b:#cfdcc6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Noto Sans Gujarati",system-ui,sans-serif;background:var(--l);color:var(--t);padding-bottom:76px}
+header{background:var(--g);color:#fff;padding:14px 16px;font-size:20px;font-weight:600}
+main{padding:12px;max-width:560px;margin:auto}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--m);margin:8px 0 2px}
+input,select,button{font:inherit;width:100%;padding:11px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--t)}
+button{background:var(--g);color:#fff;border:0;font-weight:600;margin-top:10px}
+button.s{background:#fff;color:var(--g);border:1px solid var(--g)}
+button.x{width:auto;padding:3px 10px;margin:4px 0 0;background:none;color:var(--r);border:1px solid var(--r);font-weight:400}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--b)}
+.it:last-child{border:0}
+.tot{font-size:24px;font-weight:700;color:var(--g)}
+.sm{font-size:13px;color:var(--m)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--b)}
+nav button{margin:0;border-radius:0;background:#fff;color:var(--m);padding:15px 4px;font-size:15px}
+nav button.on{color:var(--g);box-shadow:inset 0 3px var(--g)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.bd{font-size:13px;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.due{background:#fbe8b8;color:#6b4a00}.late{background:#f6d4cc;color:#7a2210}.ok{background:#d6ead8;color:var(--g)}.fut{background:#eef0ee;color:var(--m)}
+section{display:none}section.on{display:block}
+input[type=checkbox]{width:22px;height:22px;flex:none;padding:0}
+.dy{width:64px;padding:3px 6px}
+</style>
+</head>
+<body>
+<header>મારી ખેતી</header>
+<main>
+<section id="h" class="on">
+<div class="card">
+<label>તારીખ</label><input type="date" id="d">
+<label>શેનો ખર્ચ?</label><select id="t" onchange="tc()"><option>ખાતર</option><option>દાડિયા</option><option>દવા</option><option>બીજ</option><option>પાણી-વીજળી</option><option>બીજું</option></select>
+<div id="dd" class="row" style="display:none"><div><label>માણસ</label><input type="number" id="k" oninput="ca()"></div><div><label>રોજ (₹)</label><input type="number" id="r" oninput="ca()"></div></div>
+<label>વિગત</label><input id="n" placeholder="જેમ કે યુરિયા 5 થેલી">
+<label>રકમ (₹)</label><input type="number" id="a">
+<button onclick="ad()">ઉમેરો</button>
+</div>
+<div class="card"><div class="sm">કુલ ખર્ચ</div><div class="tot" id="tot"></div><div id="sum"></div></div>
+<div class="card" id="lst"></div>
+</section>
+<section id="p">
+<div class="card">
+<label>ફોટા વિશે લખો (જરૂર હોય તો)</label><input id="pn" placeholder="જેમ કે ધરૂ, ખેતર, થેલીનું લેબલ">
+<label>ફોટો પાડો કે ગેલેરીમાંથી લો</label><input type="file" accept="image/*" multiple onchange="ph(this)">
+</div>
+<div class="card"><div class="pics" id="pg"></div></div>
+</section>
+<section id="g">
+<div class="card">
+<label>ધરૂ વાવ્યાની તારીખ</label><input type="date" id="dhr" onchange="D.dhr=this.value;save();rd()">
+<div class="sm" id="age"></div>
+<label>રોપણીની તારીખ</label><input type="date" id="rop" onchange="D.rop=this.value;save();rd()">
+</div>
+<div class="card"><div id="tk"></div><p class="sm">દિવસો ફક્ત અંદાજ છે. કૃષિ કેન્દ્રને પૂછીને દિવસ બદલો.</p></div>
+</section>
+<section id="b">
+<div class="card">
+<div id="bk" class="sm"></div>
+<button onclick="bkp()">બેકઅપ ડાઉનલોડ કરો</button>
+<label>બેકઅપ ફાઇલ પાછી લાવો</label><input type="file" accept=".json" onchange="rs(this.files[0])">
+</div>
+</section>
+</main>
+<div id="ov" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;z-index:9"><img id="oi" style="max-width:100%;max-height:100%"></div>
+<nav><button class="on" data-t="h" onclick="go('h')">હિસાબ</button><button data-t="p" onclick="go('p')">ફોટા</button><button data-t="g" onclick="go('g')">ડાંગર</button><button data-t="b" onclick="go('b')">બેકઅપ</button></nav>
+<script>
+const $=s=>document.querySelector(s);
+const idb=new Promise(r=>{const q=indexedDB.open('kheti',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result)});
+const gk=k=>idb.then(d=>new Promise(r=>{const q=d.transaction('s').objectStore('s').get(k);q.onsuccess=()=>r(q.result)}));
+const sk=(k,v)=>idb.then(d=>new Promise(r=>{const t=d.transaction('s','readwrite');t.objectStore('s').put(v,k);t.oncomplete=r}));
+let D={exp:[],rop:'',dhr:'',days:{},done:{},bk:''},P=[];
+const save=()=>sk('D',D),saveP=()=>sk('P',P);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const dif=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const add=(d,n)=>new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10);
+const fd=d=>d.split('-').reverse().join('/');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=v=>'₹ '+v.toLocaleString('en-IN');
+function go(n){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==n));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==n))}
+function tc(){$('#dd').style.display=$('#t').value=='દાડિયા'?'flex':'none'}
+function ca(){$('#a').value=(+$('#k').value)*(+$('#r').value)||''}
+function ad(){const t=$('#t').value,dy=t=='દાડિયા',k=dy?+$('#k').value||0:0,r=dy?+$('#r').value||0:0,a=k&&r?k*r:+$('#a').value;
+if(!a){alert('રકમ લખો');return}
+D.exp.push({i:Date.now(),d:$('#d').value||today(),t,n:$('#n').value.trim(),a,k,r});save();
+['#n','#a','#k','#r'].forEach(s=>$(s).value='');rh()}
+function de(i){if(confirm('આ નોંધ કાઢી નાખવી?')){D.exp=D.exp.filter(e=>e.i!=i);save();rh()}}
+function rh(){const sum={};let tot=0;D.exp.forEach(e=>{sum[e.t]=(sum[e.t]||0)+e.a;tot+=e.a});
+$('#tot').textContent=inr(tot);
+$('#sum').innerHTML=Object.entries(sum).map(([k,v])=>`<div class="it"><span>${k}</span><b>${inr(v)}</b></div>`).join('');
+$('#lst').innerHTML=[...D.exp].reverse().map(e=>`<div class="it"><div>${e.t}${e.n?': '+esc(e.n):''}<div class="sm">${fd(e.d)}${e.k?', '+e.k+' માણસ × ₹'+e.r:''}</div></div><div style="text-align:right"><b>${inr(e.a)}</b><br><button class="x" onclick="de(${e.i})">કાઢો</button></div></div>`).join('')||'<p class="sm">હજી કોઈ ખર્ચ નથી. ઉપર લખીને ઉમેરો.</p>'}
+async function ph(el){for(const f of el.files){const im=await createImageBitmap(f),s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+P.push({i:Date.now()+Math.random(),d:today(),n:$('#pn').value.trim(),u:c.toDataURL('image/jpeg',.72)})}
+el.value='';$('#pn').value='';await saveP();rp()}
+function zm(i){$('#oi').src=P.find(p=>p.i==i).u;$('#ov').style.display='flex'}
+function dp(i){if(confirm('આ ફોટો કાઢી નાખવો?')){P=P.filter(p=>p.i!=i);saveP();rp()}}
+function rp(){$('#pg').innerHTML=[...P].reverse().map(p=>`<div><img src="${p.u}" onclick="zm(${p.i})"><div class="sm">${fd(p.d)} ${esc(p.n)}</div><button class="x" onclick="dp(${p.i})">કાઢો</button></div>`).join('')||'<p class="sm">હજી કોઈ ફોટો નથી.</p>'}
+const K=[['પાયાનું ખાતર',0],['નીંદણ',20],['પહેલું યુરિયા',25],['દવા છંટકાવ (જરૂર હોય તો)',35],['બીજું યુરિયા',45],['પાણી બંધ કરવું',100],['કાપણી',115]];
+function fin(j,v){D.done[j]=v;save();rd()}
+function fdy(j,v){D.days[j]=+v||0;save();rd()}
+function rd(){$('#rop').value=D.rop;$('#dhr').value=D.dhr;
+$('#age').textContent=D.dhr?'ધરૂને '+dif(D.dhr,today())+' દિવસ થયા':'';
+if(!D.rop){$('#tk').innerHTML='<p class="sm">રોપણીની તારીખ નાખો, પછી કામની યાદી દેખાશે.</p>';return}
+$('#tk').innerHTML=K.map(([n,x],j)=>{const dy=D.days[j]??x,dt=add(D.rop,dy),f=dif(today(),dt);
+const b=D.done[j]?['ok','થઈ ગયું']:f<0?['late',-f+' દિવસ મોડું']:f==0?['due','આજે']:f<=3?['due',f+' દિવસમાં']:['fut',f+' દિવસ પછી'];
+return `<div class="it"><input type="checkbox" ${D.done[j]?'checked':''} onchange="fin(${j},this.checked)"><div style="flex:1">${n}<div class="sm">${fd(dt)}, રોપણી પછી <input type="number" class="dy" value="${dy}" onchange="fdy(${j},this.value)"> દિવસ</div></div><span class="bd ${b[0]}">${b[1]}</span></div>`}).join('')}
+function rb(){$('#bk').textContent=D.bk?'છેલ્લું બેકઅપ: '+fd(D.bk):'હજી બેકઅપ લીધું નથી. ફોન બદલાય કે બ્રાઉઝર ડેટા સાફ થાય તો હિસાબ અને ફોટા જતા રહે.'}
+function bkp(){D.bk=today();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({D,P})],{type:'application/json'}));a.download='kheti-backup-'+today()+'.json';a.click();rb()}
+async function rs(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!j.D||!j.P)throw 0;if(!confirm('હાલનો ડેટા બદલાઈ જશે. ચાલુ રાખવું?'))return;D=j.D;P=j.P;await save();await saveP();all()}catch(e){alert('આ બેકઅપ ફાઇલ સાચી નથી')}}
+const all=()=>{rh();rp();rd();rb()};
+(async()=>{navigator.storage?.persist?.();Object.assign(D,await gk('D')||{});P=await gk('P')||[];$('#d').value=today();all()})();
+</script>
+</body>
+</html>
