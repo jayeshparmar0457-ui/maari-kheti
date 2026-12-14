@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "ડાંગર હિસાબ — ખેતી અને પાક વ્યવસ્થાપન",
+  "short_name": "ડાંગર હિસાબ",
+  "description": "ગુજરાતી ડાંગર ખેતીનો ખર્ચ, આવક, ભાગ-ગંથા હિસાબ અને પાક રીમાઇન્ડર.",
+  "lang": "gu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5EE",
+  "theme_color": "#1B5E20",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

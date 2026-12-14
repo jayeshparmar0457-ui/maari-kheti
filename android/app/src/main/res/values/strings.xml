@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ડાંગર હિસાબ</string>
+    <string name="title_activity_main">ડાંગર હિસાબ</string>
+    <string name="package_name">com.jayeshparmar.maarikheti</string>
+    <string name="custom_url_scheme">com.jayeshparmar.maarikheti</string>
+</resources>
